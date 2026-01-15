@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jadwal Paskibra - Merah Putih Edition</title>
+
+    <!-- 1. FONT: Plus Jakarta Sans (Karya Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- 2. TAILWIND CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- 3. ANIMATION LIBRARIES: GSAP & VanillaTilt & Lucide Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ["Plus Jakarta Sans", "sans-serif"] },
+            colors: {
+              "merah-indo": "#D00000", // Merah Bendera
+              "putih-tulang": "#F9FAFB",
+              gelap: "#18181b",
+            },
+            animation: {
+              "indo-flow": "gradientFlow 15s ease infinite",
+              "pulse-red": "pulseRed 3s infinite",
+            },
+            keyframes: {
+              gradientFlow: {
+                "0%": { backgroundPosition: "0% 50%" },
+                "50%": { backgroundPosition: "100% 50%" },
+                "100%": { backgroundPosition: "0% 50%" },
+              },
+              pulseRed: {
+                "0%, 100%": { boxShadow: "0 0 0 0 rgba(208, 0, 0, 0.4)" },
+                "50%": { boxShadow: "0 0 20px 0 rgba(208, 0, 0, 0.2)" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      body {
+        /* Background Animasi Merah Putih Halus */
+        background: linear-gradient(-45deg, #ffffff, #fff1f2, #ffe4e6, #ffffff);
+        background-size: 400% 400%;
+        animation: gradientFlow 15s ease infinite;
+        color: #1f2937;
+        overflow-x: hidden;
+      }
+
+      /* Glassmorphism Panel */
+      .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 1);
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Efek Kartu Hari Ini (Active) */
+      .card-active {
+        background: #ffffff !important;
+        border: 2px solid #d00000 !important;
+        box-shadow: 0 15px 40px -5px rgba(208, 0, 0, 0.25) !important;
+        transform: scale(1.02);
+        z-index: 10;
+      }
+
+      .card-active .icon-bg {
+        background-color: #fee2e2 !important; /* Red-100 */
+        color: #d00000 !important;
+      }
+
+      /* Custom Scrollbar Merah */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d00000;
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+
+      /* Timeline Line Gradient */
+      .timeline-line {
+        position: absolute;
+        left: 23px;
+        top: 45px;
+        bottom: 25px;
+        width: 2px;
+        background: linear-gradient(to bottom, #d00000 0%, #ffcccb 100%);
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Navbar Mengambang -->
+    <nav class="fixed top-0 w-full z-50 px-4 py-4" id="navbar">
+      <div
+        class="max-w-6xl mx-auto glass-card rounded-full px-6 py-3 flex flex-col md:flex-row justify-between items-center gap-4 shadow-lg"
+      >
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 bg-merah-indo rounded-full flex items-center justify-center text-white font-bold shadow-md shadow-red-500/30"
+          >
+            <span class="tracking-tighter">64</span>
+          </div>
+          <div>
+            <h1 class="text-lg font-extrabold tracking-tight text-gray-900">
+              PASKIBRA <span class="text-merah-indo">INDONESIA</span>
+            </h1>
+            <p
+              class="text-[10px] font-semibold text-gray-500 uppercase tracking-[0.2em]"
+            >
+              Jadwal Penugasan 2026
+            </p>
+          </div>
+        </div>
+
+        <!-- Jam & Search -->
+        <div class="flex items-center gap-4 w-full md:w-auto">
+          <!-- Jam WIB -->
+          <div
+            class="hidden md:flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full border border-gray-200"
+          >
+            <div class="w-2 h-2 bg-merah-indo rounded-full animate-pulse"></div>
+            <span
+              id="wibClock"
+              class="text-xs font-mono font-bold text-gray-700 w-36 text-center"
+              >Memuat Waktu...</span
+            >
+          </div>
+
+          <!-- Search -->
+          <div class="relative w-full md:w-60 group">
+            <input
+              type="text"
+              id="searchInput"
+              class="w-full bg-gray-50 border border-gray-200 rounded-full py-2 pl-10 pr-4 text-sm focus:outline-none focus:ring-2 focus:ring-merah-indo/50 transition-all"
+              placeholder="Cari Nama..."
+            />
+            <i
+              data-lucide="search"
+              class="absolute left-3.5 top-2.5 w-4 h-4 text-gray-400 group-focus-within:text-merah-indo transition-colors"
+            ></i>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Konten Utama -->
+    <main class="pt-32 pb-24 px-4 max-w-6xl mx-auto min-h-screen">
+      <!-- Header Teks -->
+      <div class="mb-12 text-center" id="headerText">
+        <div
+          class="inline-block px-3 py-1 bg-red-50 text-merah-indo text-xs font-bold rounded-full mb-3 border border-red-100"
+        >
+          🇮🇩 MERAH DARAHKU, PUTIH TULANGKU
+        </div>
+        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-2">
+          Jadwal Piket <span class="text-merah-indo">Resmi</span>
+        </h2>
+        <p class="text-gray-500 font-medium">
+          Sistem Monitoring Penugasan Pengibaran Bendera.
+        </p>
+      </div>
+
+      <!-- Grid Jadwal -->
+      <div
+        id="scheduleGrid"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        <!-- Kartu akan diisi Javascript -->
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="fixed bottom-0 w-full z-40 pointer-events-none">
+      <div
+        class="bg-gradient-to-t from-white via-white/90 to-transparent pb-6 pt-10 px-4 text-center"
+      >
+        <div
+          class="inline-flex items-center gap-0 bg-white border border-gray-200 shadow-xl rounded-lg overflow-hidden pointer-events-auto transform hover:-translate-y-1 transition-transform duration-300"
+        >
+          <span
+            class="text-[10px] font-bold text-gray-500 uppercase tracking-widest px-3 py-1.5 bg-gray-50"
+            >Created by</span
+          >
+          <span
+            class="bg-merah-indo text-white text-[10px] font-black px-3 py-1.5"
+            >JAY</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // 1. DATA JADWAL (Database)
+      const scheduleData = [
+        // MINGGU 1
+        {
+          date: "Senin, 12 Jan",
+          textDate: "2026-01-12",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["Muhammad Dannys", "Laila Nabila", "Okta Sugi"],
+          lower: ["Siti Fatonah", "Zianka Gading", "Riani Novianti"],
+          return: "Alvian Irhamsyah",
+        },
+        {
+          date: "Selasa, 13 Jan",
+          textDate: "2026-01-13",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Faiz Azzam", "Melanie Aiko", "Dewi Sekarsari"],
+          lower: ["Dzikri Ramadhan", "Najla Aulia", "Abimasyah"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Rabu, 14 Jan",
+          textDate: "2026-01-14",
+          pickup: "Najla Aulia Rahmad",
+          raise: ["Rifki Fakhrudin", "Orchidt Valentina", "Tsania Nisa'i"],
+          lower: ["Junaedy Bernares", "Mia Putri", "Alisa Naya"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Kamis, 15 Jan",
+          textDate: "2026-01-15",
+          pickup: "Nayshila Lutfia",
+          raise: ["M. Khaizuran", "Dewi Juniar", "Nazril Arriyan"],
+          lower: ["Nadya Devi", "Dinda Faitul", "Alvian Irhamsyah"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Jumat, 16 Jan",
+          textDate: "2026-01-16",
+          pickup: "Riani Novianti",
+          raise: ["Muhammad Wahyu", "Freya Anindya", "Siti Fatonah"],
+          lower: ["Okta Sugi", "Nayshila Lutfia", "Zianka Gading"],
+          return: "Dzikri Ramadhan M.",
+        },
+        // MINGGU 2
+        {
+          date: "Senin, 19 Jan",
+          textDate: "2026-01-19",
+          pickup: "Melanie Aiko Viwi",
+          raise: ["Abimasyah", "Mia Putri", "Rifki Fakhrudin"],
+          lower: ["Alisa Naya", "Nazril Arriyan", "Tsania Nisa'i"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Selasa, 20 Jan",
+          textDate: "2026-01-20",
+          pickup: "Mia Putri Maharani",
+          raise: ["Junaedy Bernares", "Dewi Sekarsari", "Dinda Faitul"],
+          lower: ["Muhammad Dannys", "Dewi Juniar", "Riani Novianti"],
+          return: "Okta Sugi Perwira",
+        },
+        {
+          date: "Rabu, 21 Jan",
+          textDate: "2026-01-21",
+          pickup: "Nadya Devi Rusadi",
+          raise: ["Alvian Irhamsyah", "Laila Nabila", "Faiz Azzam"],
+          lower: ["Najla Aulia", "M. Khaizuran", "Melanie Aiko"],
+          return: "Zianka Gading Putra",
+        },
+        {
+          date: "Kamis, 22 Jan",
+          textDate: "2026-01-22",
+          pickup: "Orchidt Valentina",
+          raise: ["Dzikri Ramadhan", "Siti Fatonah", "M. Wahyu"],
+          lower: ["Freya Anindya", "Orchidt Valentina", "Junaedy B."],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Jumat, 23 Jan",
+          textDate: "2026-01-23",
+          pickup: "Dewi Juniar",
+          raise: ["Zianka Gading", "Nadya Devi", "Okta Sugi"],
+          lower: ["Rifki Fakhrudin", "Mia Putri", "Nayshila Lutfia"],
+          return: "Abimasyah An Nafi",
+        },
+        // MINGGU 3
+        {
+          date: "Senin, 26 Jan",
+          textDate: "2026-01-26",
+          pickup: "Dewi Sekarsari",
+          raise: ["Nazril Arriyan", "Tsania Nisa'i", "Alvian I."],
+          lower: ["Dinda Faitul", "Faiz Azzam", "Alisa Naya"],
+          return: "Nazril Arriyan Nauval",
+        },
+        {
+          date: "Selasa, 27 Jan",
+          textDate: "2026-01-27",
+          pickup: "Siti Fatonah",
+          raise: ["Muhammad Dannys", "Dewi Juniar", "Abimasyah"],
+          lower: ["Laila Nabila", "Muhammad Wahyu", "Riani Novianti"],
+          return: "Junaedy Bernares V.",
+        },
+        {
+          date: "Rabu, 28 Jan",
+          textDate: "2026-01-28",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["M. Khaizuran", "Freya Anindya", "Dzikri R."],
+          lower: ["Dewi Sekarsari", "Zianka Gading", "Melanie Aiko"],
+          return: "Alvian Irhamsyah",
+        },
+        {
+          date: "Kamis, 29 Jan",
+          textDate: "2026-01-29",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Okta Sugi", "Najla Aulia", "Junaedy Bernares"],
+          lower: ["Siti Fatonah", "Muhammad Dannys", "Orchidt V."],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Jumat, 30 Jan",
+          textDate: "2026-01-30",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Rifki Fakhrudin", "Nadya Devi", "Nazril Arriyan"],
+          lower: ["Mia Putri", "Nayshila Lutfia", "Faiz Azzam"],
+          return: "Muhammad Wahyu S.",
+        },
+        // MINGGU 4
+        {
+          date: "Senin, 02 Feb",
+          textDate: "2026-02-02",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["Muhammad Wahyu", "Tsania Nisa'i", "Alisa Naya"],
+          lower: ["Dewi Juniar", "Abimasyah", "Dinda Faitul"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Selasa, 03 Feb",
+          textDate: "2026-02-03",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Zianka Gading", "Riani Novianti", "M. Khaizuran"],
+          lower: ["Laila Nabila", "Dzikri Ramadhan", "Melanie Aiko"],
+          return: "Dzikri Ramadhan M.",
+        },
+        {
+          date: "Rabu, 04 Feb",
+          textDate: "2026-02-04",
+          pickup: "Najla Aulia Rahmad",
+          raise: ["Junaedy Bernares", "Siti Fatonah", "Alvian I."],
+          lower: ["Okta Sugi", "Freya Anindya", "Dewi Sekarsari"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Kamis, 05 Feb",
+          textDate: "2026-02-05",
+          pickup: "Nayshila Lutfia",
+          raise: ["Muhammad Dannys", "Orchidt V.", "Nazril A."],
+          lower: ["Najla Aulia", "Rifki Fakhrudin", "Nadya Devi"],
+          return: "Okta Sugi Perwira",
+        },
+        {
+          date: "Jumat, 06 Feb",
+          textDate: "2026-02-06",
+          pickup: "Riani Novianti",
+          raise: ["Faiz Azzam", "Mia Putri", "Dinda Faitul"],
+          lower: ["Nayshila Lutfia", "Muhammad Wahyu", "Tsania Nisa'i"],
+          return: "Zianka Gading Putra",
+        },
+        // MINGGU 5
+        {
+          date: "Senin, 09 Feb",
+          textDate: "2026-02-09",
+          pickup: "Melanie Aiko Viwi",
+          raise: ["Abimasyah", "Alisa Naya", "Zianka Gading"],
+          lower: ["M. Khaizuran", "Dewi Juniar", "Riani Novianti"],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Selasa, 10 Feb",
+          textDate: "2026-02-10",
+          pickup: "Mia Putri Maharani",
+          raise: ["Okta Sugi", "Siti Fatonah", "Laila Nabila"],
+          lower: ["Dzikri Ramadhan", "Melanie Aiko", "Junaedy B."],
+          return: "Abimasyah An Nafi",
+        },
+        {
+          date: "Rabu, 11 Feb",
+          textDate: "2026-02-11",
+          pickup: "Nadya Devi Rusadi",
+          raise: ["Rifki Fakhrudin", "Dewi Sekarsari", "M. Dannys"],
+          lower: ["Nazril Arriyan", "Orchidt Valentina", "Freya A."],
+          return: "Nazril Arriyan Nauval",
+        },
+        {
+          date: "Kamis, 12 Feb",
+          textDate: "2026-02-12",
+          pickup: "Orchidt Valentina",
+          raise: ["Alvian Irhamsyah", "Najla Aulia", "Faiz Azzam"],
+          lower: ["Mia Putri", "Muhammad Wahyu", "Dinda Faitul"],
+          return: "Junaedy Bernares V.",
+        },
+        {
+          date: "Jumat, 13 Feb",
+          textDate: "2026-02-13",
+          pickup: "Dewi Juniar",
+          raise: ["M. Khaizuran", "Nadya Devi", "Tsania Nisa'i"],
+          lower: ["Abimasyah", "Alisa Naya", "Siti Fatonah"],
+          return: "Alvian Irhamsyah",
+        },
+        // MINGGU 6
+        {
+          date: "Senin, 16 Feb",
+          textDate: "2026-02-16",
+          pickup: "Dewi Sekarsari",
+          raise: ["Zianka Gading", "Nayshila Lutfia", "Rifki F."],
+          lower: ["Okta Sugi", "Riani Novianti", "Dewi Sekarsari"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Selasa, 17 Feb",
+          textDate: "2026-02-17",
+          pickup: "Siti Fatonah",
+          raise: ["Junaedy Bernares", "Melanie Aiko", "Dzikri R."],
+          lower: ["Faiz Azzam", "Laila Nabila", "Orchidt Valentina"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Rabu, 18 Feb",
+          textDate: "2026-02-18",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["Nazril Arriyan", "Freya Anindya", "M. Dannys"],
+          lower: ["M. Khaizuran", "Dewi Juniar", "Najla Aulia"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Kamis, 19 Feb",
+          textDate: "2026-02-19",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Muhammad Wahyu", "Mia Putri", "Abimasyah"],
+          lower: ["Alvian Irhamsyah", "Nadya Devi", "Tsania Nisa'i"],
+          return: "Dzikri Ramadhan M.",
+        },
+        {
+          date: "Jumat, 20 Feb",
+          textDate: "2026-02-20",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Okta Sugi", "Siti Fatonah", "Faiz Azzam"],
+          lower: ["Zianka Gading", "Dinda Faitul", "Alisa Naya"],
+          return: "Faiz Azzam Zakaria",
+        },
+        // MINGGU 7
+        {
+          date: "Senin, 23 Feb",
+          textDate: "2026-02-23",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["Junaedy Bernares", "Nayshila Lutfia", "Riani N."],
+          lower: ["Rifki Fakhrudin", "Melanie Aiko", "Dewi Sekarsari"],
+          return: "Okta Sugi Perwira",
+        },
+        {
+          date: "Selasa, 24 Feb",
+          textDate: "2026-02-24",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Dzikri Ramadhan", "Orchidt V.", "M. Khaizuran"],
+          lower: ["Nazril Arriyan", "Laila Nabila", "Abimasyah"],
+          return: "Zianka Gading Putra",
+        },
+        {
+          date: "Rabu, 25 Feb",
+          textDate: "2026-02-25",
+          pickup: "Najla Aulia Rahmad",
+          raise: ["Alvian Irhamsyah", "Mia Putri", "Siti Fatonah"],
+          lower: ["Muhammad Dannys", "Dewi Juniar", "Najla Aulia"],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Kamis, 26 Feb",
+          textDate: "2026-02-26",
+          pickup: "Nayshila Lutfia",
+          raise: ["Muhammad Wahyu", "Alisa Naya", "Freya A."],
+          lower: ["Junaedy Bernares", "Nadya Devi", "Tsania Nisa'i"],
+          return: "Abimasyah An Nafi",
+        },
+        {
+          date: "Jumat, 27 Feb",
+          textDate: "2026-02-27",
+          pickup: "Riani Novianti",
+          raise: ["Faiz Azzam", "Dinda Faitul", "Zianka Gading"],
+          lower: ["Okta Sugi", "Riani Novianti", "Nayshila Lutfia"],
+          return: "Nazril Arriyan Nauval",
+        },
+      ];
+
+      // 2. JAM WIB & TANGGAL
+      function getWIBDate() {
+        const date = new Date();
+        return new Date(
+          date.toLocaleString("en-US", { timeZone: "Asia/Jakarta" })
+        );
+      }
+
+      function getWIBDateString() {
+        const wib = getWIBDate();
+        const year = wib.getFullYear();
+        const month = String(wib.getMonth() + 1).padStart(2, "0");
+        const day = String(wib.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+      }
+
+      function updateClock() {
+        const wib = getWIBDate();
+        const timeStr = wib.toLocaleTimeString("id-ID", { hour12: false });
+        const dateStr = wib.toLocaleDateString("id-ID", {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+        });
+
+        document.getElementById("wibClock").innerHTML = `
+          ${timeStr} WIB<br>
+          <span class="text-[10px] text-gray-500 font-normal">${dateStr}</span>
+        `;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // 3. FUNGSI RENDER UTAMA
+      const container = document.getElementById("scheduleGrid");
+      const searchInput = document.getElementById("searchInput");
+
+      function render(data) {
+        container.innerHTML = "";
+
+        if (data.length === 0) {
+          container.innerHTML = `
+                <div class="col-span-1 md:col-span-3 text-center py-20 flex flex-col items-center opacity-60">
+                    <i data-lucide="file-x" class="w-12 h-12 text-gray-400 mb-3"></i>
+                    <h3 class="font-bold text-gray-800">Data Tidak Ditemukan</h3>
+                </div>
+            `;
+          lucide.createIcons();
+          return;
+        }
+
+        const todayStr = getWIBDateString();
+
+        data.forEach((item, index) => {
+          const isToday = item.textDate === todayStr;
+
+          // Formatter List Nama
+          const raiseList = item.raise
+            .map(
+              (n) =>
+                `<div class="flex items-center gap-2 text-xs text-gray-600 font-medium py-0.5 border-l-2 border-transparent hover:border-merah-indo pl-2 transition-all">
+                ${n}
+             </div>`
+            )
+            .join("");
+
+          const lowerList = item.lower
+            .map(
+              (n) =>
+                `<div class="flex items-center gap-2 text-xs text-gray-600 font-medium py-0.5 border-l-2 border-transparent hover:border-merah-indo pl-2 transition-all">
+                ${n}
+             </div>`
+            )
+            .join("");
+
+          // HTML Kartu
+          const cardHtml = `
+            <div class="schedule-card-wrapper opacity-0 translate-y-8" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.1">
+                <div class="glass-card rounded-2xl p-0 h-full overflow-hidden relative transition-all duration-300 ${
+                  isToday ? "card-active" : "hover:border-red-200"
+                }">
+                    
+                    ${
+                      isToday
+                        ? `
+                        <div class="absolute top-0 right-0 left-0 bg-merah-indo text-white text-[10px] font-bold py-1.5 z-20 flex justify-center items-center gap-2 animate-pulse-red shadow-lg">
+                            <i data-lucide="flag" class="w-3 h-3 fill-current"></i> BERTUGAS HARI INI
+                        </div>
+                    `
+                        : ""
+                    }
+
+                    <!-- Header Kartu -->
+                    <div class="p-5 border-b border-gray-100 ${
+                      isToday ? "pt-10" : ""
+                    } relative overflow-hidden">
+                        <!-- Dekorasi Bulat Halus -->
+                        <div class="absolute -right-6 -top-6 w-24 h-24 bg-red-50 rounded-full opacity-50 z-0"></div>
+                        
+                        <div class="relative z-10 flex justify-between items-center">
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-widest ${
+                                  isToday ? "text-merah-indo" : "text-gray-400"
+                                }">
+                                    ${item.date.split(",")[0]}
+                                </span>
+                                <h3 class="text-2xl font-extrabold text-gray-800 leading-none mt-1">
+                                    ${item.date.split(",")[1]}
+                                </h3>
+                            </div>
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center ${
+                              isToday
+                                ? "bg-red-100 text-merah-indo"
+                                : "bg-gray-100 text-gray-400"
+                            } icon-bg transition-colors">
+                                <i data-lucide="${
+                                  isToday ? "shield-check" : "calendar"
+                                }" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Body Kartu -->
+                    <div class="p-5 relative">
+                        <!-- Garis Timeline Merah -->
+                        <div class="timeline-line"></div>
+
+                        <!-- PAGI -->
+                        <div class="relative pl-10 mb-6 group/item">
+                            <div class="absolute left-0 top-1 w-11 h-11 rounded-full bg-white border-2 border-gray-100 flex items-center justify-center z-10 shadow-sm group-hover/item:border-merah-indo transition-colors">
+                                <i data-lucide="sun" class="w-5 h-5 text-merah-indo"></i>
+                            </div>
+                            
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-white bg-merah-indo px-2 py-0.5 rounded shadow-sm">06:20</span>
+                                <span class="text-[10px] font-bold text-gray-400 uppercase">Penaikan</span>
+                            </div>
+                            
+                            <div class="bg-gray-50/50 rounded-lg p-2 border border-gray-100">
+                                <div class="mb-2">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Pengambil Bendera</p>
+                                    <p class="text-sm font-bold text-gray-800 truncate">${
+                                      item.pickup
+                                    }</p>
+                                </div>
+                                <div>
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase mb-1">Pasukan 3</p>
+                                    ${raiseList}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SORE -->
+                        <div class="relative pl-10 group/item">
+                            <div class="absolute left-0 top-1 w-11 h-11 rounded-full bg-white border-2 border-gray-100 flex items-center justify-center z-10 shadow-sm group-hover/item:border-gray-400 transition-colors">
+                                <i data-lucide="moon" class="w-5 h-5 text-gray-600"></i>
+                            </div>
+
+                             <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-white bg-gray-700 px-2 py-0.5 rounded shadow-sm">15:00</span>
+                                <span class="text-[10px] font-bold text-gray-400 uppercase">Penurunan</span>
+                            </div>
+
+                            <div class="bg-gray-50/50 rounded-lg p-2 border border-gray-100">
+                                <div class="mb-2">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase mb-1">Pasukan 3</p>
+                                    ${lowerList}
+                                </div>
+                                <div class="border-t border-dashed border-gray-200 pt-1 mt-1">
+                                    <p class="text-[10px] text-gray-400 font-bold uppercase">Pengembali Bendera</p>
+                                    <p class="text-sm font-bold text-gray-800 truncate">${
+                                      item.return
+                                    }</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+          `;
+          container.insertAdjacentHTML("beforeend", cardHtml);
+        });
+
+        lucide.createIcons();
+
+        // 4. ANIMASI MASUK (GSAP)
+        gsap.to(".schedule-card-wrapper", {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: "power2.out",
+        });
+
+        // Init 3D Tilt
+        VanillaTilt.init(document.querySelectorAll(".schedule-card-wrapper"), {
+          max: 5,
+          speed: 400,
+          glare: true,
+          "max-glare": 0.1,
+          scale: 1.01,
+        });
+
+        // Scroll ke Hari Ini
+        const activeCard = document.querySelector(".card-active");
+        if (activeCard) {
+          setTimeout(() => {
+            activeCard.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 1000);
+        }
+      }
+
+      // 5. SEARCH LISTENER
+      searchInput.addEventListener("input", (e) => {
+        const keyword = e.target.value.toLowerCase();
+        const filtered = scheduleData.filter((item) => {
+          const str = `${item.date} ${item.pickup} ${item.raise.join(
+            " "
+          )} ${item.lower.join(" ")} ${item.return}`.toLowerCase();
+          return str.includes(keyword);
+        });
+        render(filtered);
+      });
+
+      // RENDER AWAL
+      gsap.from("#navbar", {
+        y: -80,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out",
+      });
+      gsap.from("#headerText", {
+        scale: 0.9,
+        opacity: 0,
+        duration: 1,
+        delay: 0.3,
+        ease: "back.out(1.7)",
+      });
+
+      setTimeout(() => render(scheduleData), 500);
+    </script>
+  </body>
+</html>
