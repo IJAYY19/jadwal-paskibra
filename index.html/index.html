@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -176,9 +176,7 @@
         <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-2">
           Jadwal Piket <span class="text-merah-indo">Resmi</span>
         </h2>
-        <p class="text-gray-500 font-medium">
-          Sistem Monitoring Penugasan Pengibaran Bendera.
-        </p>
+        <p class="text-gray-500 font-medium">Periode 4 Maret - 19 Mei 2026</p>
       </div>
 
       <!-- Grid Jadwal -->
@@ -212,294 +210,470 @@
 
     <!-- JAVASCRIPT -->
     <script>
-      // 1. DATA JADWAL (Database)
+      // 1. DATA JADWAL (Database Baru: 4 Mar - 19 Mei)
       const scheduleData = [
-        // MINGGU 1
+        // MINGGU 1 (Maret Awal)
         {
-          date: "Senin, 12 Jan",
-          textDate: "2026-01-12",
-          pickup: "Freya Anindya Nabigha",
-          raise: ["Muhammad Dannys", "Laila Nabila", "Okta Sugi"],
-          lower: ["Siti Fatonah", "Zianka Gading", "Riani Novianti"],
-          return: "Alvian Irhamsyah",
-        },
-        {
-          date: "Selasa, 13 Jan",
-          textDate: "2026-01-13",
-          pickup: "Laila Nabila Syafa",
-          raise: ["Faiz Azzam", "Melanie Aiko", "Dewi Sekarsari"],
-          lower: ["Dzikri Ramadhan", "Najla Aulia", "Abimasyah"],
-          return: "Muhammad Dannys Anwar",
-        },
-        {
-          date: "Rabu, 14 Jan",
-          textDate: "2026-01-14",
-          pickup: "Najla Aulia Rahmad",
-          raise: ["Rifki Fakhrudin", "Orchidt Valentina", "Tsania Nisa'i"],
-          lower: ["Junaedy Bernares", "Mia Putri", "Alisa Naya"],
-          return: "Muhammad Wahyu S.",
-        },
-        {
-          date: "Kamis, 15 Jan",
-          textDate: "2026-01-15",
-          pickup: "Nayshila Lutfia",
-          raise: ["M. Khaizuran", "Dewi Juniar", "Nazril Arriyan"],
-          lower: ["Nadya Devi", "Dinda Faitul", "Alvian Irhamsyah"],
-          return: "Rifki Fakhrudin",
-        },
-        {
-          date: "Jumat, 16 Jan",
-          textDate: "2026-01-16",
-          pickup: "Riani Novianti",
-          raise: ["Muhammad Wahyu", "Freya Anindya", "Siti Fatonah"],
-          lower: ["Okta Sugi", "Nayshila Lutfia", "Zianka Gading"],
-          return: "Dzikri Ramadhan M.",
-        },
-        // MINGGU 2
-        {
-          date: "Senin, 19 Jan",
-          textDate: "2026-01-19",
-          pickup: "Melanie Aiko Viwi",
-          raise: ["Abimasyah", "Mia Putri", "Rifki Fakhrudin"],
-          lower: ["Alisa Naya", "Nazril Arriyan", "Tsania Nisa'i"],
-          return: "Faiz Azzam Zakaria",
-        },
-        {
-          date: "Selasa, 20 Jan",
-          textDate: "2026-01-20",
-          pickup: "Mia Putri Maharani",
-          raise: ["Junaedy Bernares", "Dewi Sekarsari", "Dinda Faitul"],
-          lower: ["Muhammad Dannys", "Dewi Juniar", "Riani Novianti"],
-          return: "Okta Sugi Perwira",
-        },
-        {
-          date: "Rabu, 21 Jan",
-          textDate: "2026-01-21",
-          pickup: "Nadya Devi Rusadi",
-          raise: ["Alvian Irhamsyah", "Laila Nabila", "Faiz Azzam"],
-          lower: ["Najla Aulia", "M. Khaizuran", "Melanie Aiko"],
-          return: "Zianka Gading Putra",
-        },
-        {
-          date: "Kamis, 22 Jan",
-          textDate: "2026-01-22",
+          date: "Rabu, 04 Mar",
+          textDate: "2026-03-04",
           pickup: "Orchidt Valentina",
-          raise: ["Dzikri Ramadhan", "Siti Fatonah", "M. Wahyu"],
-          lower: ["Freya Anindya", "Orchidt Valentina", "Junaedy B."],
-          return: "M. Khaizuran Annadhif",
-        },
-        {
-          date: "Jumat, 23 Jan",
-          textDate: "2026-01-23",
-          pickup: "Dewi Juniar",
-          raise: ["Zianka Gading", "Nadya Devi", "Okta Sugi"],
-          lower: ["Rifki Fakhrudin", "Mia Putri", "Nayshila Lutfia"],
-          return: "Abimasyah An Nafi",
-        },
-        // MINGGU 3
-        {
-          date: "Senin, 26 Jan",
-          textDate: "2026-01-26",
-          pickup: "Dewi Sekarsari",
-          raise: ["Nazril Arriyan", "Tsania Nisa'i", "Alvian I."],
-          lower: ["Dinda Faitul", "Faiz Azzam", "Alisa Naya"],
+          raise: ["Faiz Azzam", "Dinda Faitul", "Muhammad Wahyu"],
+          lower: ["Mia Putri", "Junaedy Bernares", "Tsania Nisa'i"],
           return: "Nazril Arriyan Nauval",
         },
         {
-          date: "Selasa, 27 Jan",
-          textDate: "2026-01-27",
+          date: "Kamis, 05 Mar",
+          textDate: "2026-03-05",
+          pickup: "Dewi Juniar",
+          raise: ["Okta Sugi", "Siti Fatonah", "Alvian Irhamsyah"],
+          lower: ["Dewi Sekarsari", "Zianka Gading", "Najla Aulia"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Jumat, 06 Mar",
+          textDate: "2026-03-06",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Rifki Fakhrudin", "Freya Anindya", "Nazril Arriyan"],
+          lower: ["Melanie Aiko", "M. Khaizuran", "Laila Nabila"],
+          return: "Abimasyah An Nafi",
+        },
+
+        // MINGGU 2 (9-13 Mar)
+        {
+          date: "Senin, 09 Mar",
+          textDate: "2026-03-09",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Dzikri Ramadhan", "Nadya Devi", "Junaedy Bernares"],
+          lower: ["Alvian Irhamsyah", "Riani Novianti", "Faiz Azzam"],
+          return: "Okta Sugi Perwira",
+        },
+        {
+          date: "Selasa, 10 Mar",
+          textDate: "2026-03-10",
+          pickup: "Mia Putri Maharani",
+          raise: ["Muhammad Dannys", "Dewi Sekarsari", "Zianka Gading"],
+          lower: ["Orchidt Valentina", "Muhammad Wahyu", "Siti Fatonah"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Rabu, 11 Mar",
+          textDate: "2026-03-11",
+          pickup: "Nadya Devi Rusadi",
+          raise: ["M. Khaizuran", "Nayshila Lutfia", "Abimasyah"],
+          lower: ["Dinda Faitul", "Nazril Arriyan", "Dewi Juniar"],
+          return: "Zianka Gading Putra",
+        },
+        {
+          date: "Kamis, 12 Mar",
+          textDate: "2026-03-12",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Alvian Irhamsyah", "Melanie Aiko", "Faiz Azzam"],
+          lower: ["Freya Anindya", "Dzikri Ramadhan", "Alisa Naya"],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Jumat, 13 Mar",
+          textDate: "2026-03-13",
+          pickup: "Riani Novianti",
+          raise: ["Junaedy Bernares", "Najla Aulia", "Okta Sugi"],
+          lower: ["Mia Putri", "Muhammad Dannys", "Tsania Nisa'i"],
+          return: "Muhammad Wahyu S.",
+        },
+
+        // MINGGU 3 (16-20 Mar)
+        {
+          date: "Senin, 16 Mar",
+          textDate: "2026-03-16",
           pickup: "Siti Fatonah",
-          raise: ["Muhammad Dannys", "Dewi Juniar", "Abimasyah"],
-          lower: ["Laila Nabila", "Muhammad Wahyu", "Riani Novianti"],
+          raise: ["Nazril Arriyan", "Dewi Juniar", "Muhammad Wahyu"],
+          lower: ["Nadya Devi", "Abimasyah An Nafi", "Orchidt Valentina"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Selasa, 17 Mar",
+          textDate: "2026-03-17",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["Zianka Gading", "Alisa Naya", "Rifki Fakhrudin"],
+          lower: ["Siti Fatonah", "Junaedy Bernares", "Dewi Sekarsari"],
+          return: "Alvian Irhamsyah",
+        },
+        {
+          date: "Rabu, 18 Mar",
+          textDate: "2026-03-18",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["M. Khaizuran", "Riani Novianti", "Dzikri Ramadhan"],
+          lower: ["Nayshila Lutfia", "Okta Sugi", "Mia Putri"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Kamis, 19 Mar",
+          textDate: "2026-03-19",
+          pickup: "Melanie Aiko Viwi",
+          raise: ["Abimasyah", "Laila Nabila", "Nazril Arriyan"],
+          lower: ["Dinda Faitul", "Muhammad Wahyu", "Najla Aulia"],
           return: "Junaedy Bernares V.",
         },
         {
-          date: "Rabu, 28 Jan",
-          textDate: "2026-01-28",
-          pickup: "Dinda Faitul Fajri",
-          raise: ["M. Khaizuran", "Freya Anindya", "Dzikri R."],
-          lower: ["Dewi Sekarsari", "Zianka Gading", "Melanie Aiko"],
-          return: "Alvian Irhamsyah",
-        },
-        {
-          date: "Kamis, 29 Jan",
-          textDate: "2026-01-29",
-          pickup: "Tsania Nisa'i W.",
-          raise: ["Okta Sugi", "Najla Aulia", "Junaedy Bernares"],
-          lower: ["Siti Fatonah", "Muhammad Dannys", "Orchidt V."],
-          return: "Muhammad Dannys Anwar",
-        },
-        {
-          date: "Jumat, 30 Jan",
-          textDate: "2026-01-30",
-          pickup: "Alisa Naya Elvani",
-          raise: ["Rifki Fakhrudin", "Nadya Devi", "Nazril Arriyan"],
-          lower: ["Mia Putri", "Nayshila Lutfia", "Faiz Azzam"],
-          return: "Muhammad Wahyu S.",
-        },
-        // MINGGU 4
-        {
-          date: "Senin, 02 Feb",
-          textDate: "2026-02-02",
-          pickup: "Freya Anindya Nabigha",
-          raise: ["Muhammad Wahyu", "Tsania Nisa'i", "Alisa Naya"],
-          lower: ["Dewi Juniar", "Abimasyah", "Dinda Faitul"],
-          return: "Rifki Fakhrudin",
-        },
-        {
-          date: "Selasa, 03 Feb",
-          textDate: "2026-02-03",
-          pickup: "Laila Nabila Syafa",
-          raise: ["Zianka Gading", "Riani Novianti", "M. Khaizuran"],
-          lower: ["Laila Nabila", "Dzikri Ramadhan", "Melanie Aiko"],
+          date: "Jumat, 20 Mar",
+          textDate: "2026-03-20",
+          pickup: "Nayshila Lutfia",
+          raise: ["Muhammad Dannys", "Tsania Nisa'i", "Zianka Gading"],
+          lower: ["Melanie Aiko", "Rifki Fakhrudin", "Freya Anindya"],
           return: "Dzikri Ramadhan M.",
         },
+
+        // MINGGU 4 (23-27 Mar)
         {
-          date: "Rabu, 04 Feb",
-          textDate: "2026-02-04",
+          date: "Senin, 23 Mar",
+          textDate: "2026-03-23",
           pickup: "Najla Aulia Rahmad",
-          raise: ["Junaedy Bernares", "Siti Fatonah", "Alvian I."],
-          lower: ["Okta Sugi", "Freya Anindya", "Dewi Sekarsari"],
-          return: "Faiz Azzam Zakaria",
-        },
-        {
-          date: "Kamis, 05 Feb",
-          textDate: "2026-02-05",
-          pickup: "Nayshila Lutfia",
-          raise: ["Muhammad Dannys", "Orchidt V.", "Nazril A."],
-          lower: ["Najla Aulia", "Rifki Fakhrudin", "Nadya Devi"],
+          raise: ["Faiz Azzam", "Orchidt Valentina", "Alvian Irhamsyah"],
+          lower: ["Dewi Juniar", "M. Khaizuran", "Alisa Naya"],
           return: "Okta Sugi Perwira",
         },
         {
-          date: "Jumat, 06 Feb",
-          textDate: "2026-02-06",
-          pickup: "Riani Novianti",
-          raise: ["Faiz Azzam", "Mia Putri", "Dinda Faitul"],
-          lower: ["Nayshila Lutfia", "Muhammad Wahyu", "Tsania Nisa'i"],
-          return: "Zianka Gading Putra",
-        },
-        // MINGGU 5
-        {
-          date: "Senin, 09 Feb",
-          textDate: "2026-02-09",
-          pickup: "Melanie Aiko Viwi",
-          raise: ["Abimasyah", "Alisa Naya", "Zianka Gading"],
-          lower: ["M. Khaizuran", "Dewi Juniar", "Riani Novianti"],
-          return: "M. Khaizuran Annadhif",
-        },
-        {
-          date: "Selasa, 10 Feb",
-          textDate: "2026-02-10",
-          pickup: "Mia Putri Maharani",
-          raise: ["Okta Sugi", "Siti Fatonah", "Laila Nabila"],
-          lower: ["Dzikri Ramadhan", "Melanie Aiko", "Junaedy B."],
+          date: "Selasa, 24 Mar",
+          textDate: "2026-03-24",
+          pickup: "Dewi Sekarsari",
+          raise: ["Okta Sugi", "Nadya Devi", "Junaedy Bernares"],
+          lower: ["Riani Novianti", "Dzikri Ramadhan", "Siti Fatonah"],
           return: "Abimasyah An Nafi",
         },
         {
-          date: "Rabu, 11 Feb",
-          textDate: "2026-02-11",
-          pickup: "Nadya Devi Rusadi",
-          raise: ["Rifki Fakhrudin", "Dewi Sekarsari", "M. Dannys"],
-          lower: ["Nazril Arriyan", "Orchidt Valentina", "Freya A."],
+          date: "Rabu, 25 Mar",
+          textDate: "2026-03-25",
+          pickup: "Orchidt Valentina",
+          raise: ["Muhammad Wahyu", "Mia Putri", "Nazril Arriyan"],
+          lower: ["Laila Nabila", "Zianka Gading", "Dinda Faitul"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Kamis, 26 Mar",
+          textDate: "2026-03-26",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Rifki Fakhrudin", "Dewi Sekarsari", "Muhammad Dannys"],
+          lower: ["Tsania Nisa'i", "Abimasyah", "Nayshila Lutfia"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Jumat, 27 Mar",
+          textDate: "2026-03-27",
+          pickup: "Dewi Juniar",
+          raise: ["Dzikri Ramadhan", "Najla Aulia", "M. Khaizuran"],
+          lower: ["Orchidt Valentina", "Faiz Azzam", "Nadya Devi"],
+          return: "Zianka Gading Putra",
+        },
+
+        // MINGGU 5 (30-31 Mar & April)
+        {
+          date: "Senin, 30 Mar",
+          textDate: "2026-03-30",
+          pickup: "Mia Putri Maharani",
+          raise: ["Junaedy Bernares", "Freya Anindya", "Okta Sugi"],
+          lower: ["Alisa Naya", "Muhammad Dannys", "Melanie Aiko"],
           return: "Nazril Arriyan Nauval",
         },
         {
-          date: "Kamis, 12 Feb",
-          textDate: "2026-02-12",
-          pickup: "Orchidt Valentina",
-          raise: ["Alvian Irhamsyah", "Najla Aulia", "Faiz Azzam"],
-          lower: ["Mia Putri", "Muhammad Wahyu", "Dinda Faitul"],
+          date: "Selasa, 31 Mar",
+          textDate: "2026-03-31",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Zianka Gading", "Siti Fatonah", "Alvian Irhamsyah"],
+          lower: ["Dewi Juniar", "Muhammad Wahyu", "Riani Novianti"],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Rabu, 01 Apr",
+          textDate: "2026-04-01",
+          pickup: "Riani Novianti",
+          raise: ["Abimasyah", "Dinda Faitul", "Faiz Azzam"],
+          lower: ["Mia Putri", "Rifki Fakhrudin", "Laila Nabila"],
           return: "Junaedy Bernares V.",
         },
         {
-          date: "Jumat, 13 Feb",
-          textDate: "2026-02-13",
-          pickup: "Dewi Juniar",
-          raise: ["M. Khaizuran", "Nadya Devi", "Tsania Nisa'i"],
-          lower: ["Abimasyah", "Alisa Naya", "Siti Fatonah"],
+          date: "Kamis, 02 Apr",
+          textDate: "2026-04-02",
+          pickup: "Siti Fatonah",
+          raise: ["Muhammad Dannys", "Nayshila Lutfia", "Dzikri Ramadhan"],
+          lower: ["Najla Aulia", "Okta Sugi", "Dewi Sekarsari"],
           return: "Alvian Irhamsyah",
         },
-        // MINGGU 6
         {
-          date: "Senin, 16 Feb",
-          textDate: "2026-02-16",
-          pickup: "Dewi Sekarsari",
-          raise: ["Zianka Gading", "Nayshila Lutfia", "Rifki F."],
-          lower: ["Okta Sugi", "Riani Novianti", "Dewi Sekarsari"],
+          date: "Jumat, 03 Apr",
+          textDate: "2026-04-03",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["Nazril Arriyan", "Melanie Aiko", "M. Khaizuran"],
+          lower: ["Tsania Nisa'i", "Zianka Gading", "Freya Anindya"],
           return: "Muhammad Dannys Anwar",
         },
+
+        // MINGGU 6 (6-10 Apr)
         {
-          date: "Selasa, 17 Feb",
-          textDate: "2026-02-17",
-          pickup: "Siti Fatonah",
-          raise: ["Junaedy Bernares", "Melanie Aiko", "Dzikri R."],
-          lower: ["Faiz Azzam", "Laila Nabila", "Orchidt Valentina"],
-          return: "Muhammad Wahyu S.",
-        },
-        {
-          date: "Rabu, 18 Feb",
-          textDate: "2026-02-18",
-          pickup: "Dinda Faitul Fajri",
-          raise: ["Nazril Arriyan", "Freya Anindya", "M. Dannys"],
-          lower: ["M. Khaizuran", "Dewi Juniar", "Najla Aulia"],
-          return: "Rifki Fakhrudin",
-        },
-        {
-          date: "Kamis, 19 Feb",
-          textDate: "2026-02-19",
-          pickup: "Tsania Nisa'i W.",
-          raise: ["Muhammad Wahyu", "Mia Putri", "Abimasyah"],
-          lower: ["Alvian Irhamsyah", "Nadya Devi", "Tsania Nisa'i"],
+          date: "Senin, 06 Apr",
+          textDate: "2026-04-06",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Muhammad Wahyu", "Orchidt Valentina", "Junaedy Bernares"],
+          lower: ["Nadya Devi", "Faiz Azzam", "Alisa Naya"],
           return: "Dzikri Ramadhan M.",
         },
         {
-          date: "Jumat, 20 Feb",
-          textDate: "2026-02-20",
-          pickup: "Alisa Naya Elvani",
-          raise: ["Okta Sugi", "Siti Fatonah", "Faiz Azzam"],
-          lower: ["Zianka Gading", "Dinda Faitul", "Alisa Naya"],
-          return: "Faiz Azzam Zakaria",
-        },
-        // MINGGU 7
-        {
-          date: "Senin, 23 Feb",
-          textDate: "2026-02-23",
-          pickup: "Freya Anindya Nabigha",
-          raise: ["Junaedy Bernares", "Nayshila Lutfia", "Riani N."],
-          lower: ["Rifki Fakhrudin", "Melanie Aiko", "Dewi Sekarsari"],
+          date: "Selasa, 07 Apr",
+          textDate: "2026-04-07",
+          pickup: "Nayshila Lutfia",
+          raise: ["Alvian Irhamsyah", "Dewi Juniar", "Rifki Fakhrudin"],
+          lower: ["Siti Fatonah", "Abimasyah", "Riani Novianti"],
           return: "Okta Sugi Perwira",
         },
         {
-          date: "Selasa, 24 Feb",
-          textDate: "2026-02-24",
-          pickup: "Laila Nabila Syafa",
-          raise: ["Dzikri Ramadhan", "Orchidt V.", "M. Khaizuran"],
-          lower: ["Nazril Arriyan", "Laila Nabila", "Abimasyah"],
+          date: "Rabu, 08 Apr",
+          textDate: "2026-04-08",
+          pickup: "Nadya Devi Rusadi",
+          raise: ["Okta Sugi", "Mia Putri", "Nazril Arriyan"],
+          lower: ["Dinda Faitul", "M. Khaizuran", "Laila Nabila"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Kamis, 09 Apr",
+          textDate: "2026-04-09",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["Dzikri Ramadhan", "Najla Aulia", "Zianka Gading"],
+          lower: ["Melanie Aiko", "Muhammad Dannys", "Dewi Sekarsari"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Jumat, 10 Apr",
+          textDate: "2026-04-10",
+          pickup: "Melanie Aiko Viwi",
+          raise: ["M. Khaizuran", "Tsania Nisa'i", "Muhammad Wahyu"],
+          lower: ["Orchidt Valentina", "Junaedy Bernares", "Nayshila Lutfia"],
+          return: "Rifki Fakhrudin",
+        },
+
+        // MINGGU 7 (13-17 Apr)
+        {
+          date: "Senin, 13 Apr",
+          textDate: "2026-04-13",
+          pickup: "Najla Aulia Rahmad",
+          raise: ["Faiz Azzam", "Freya Anindya", "Abimasyah"],
+          lower: ["Alisa Naya", "Alvian Irhamsyah", "Mia Putri"],
           return: "Zianka Gading Putra",
         },
         {
-          date: "Rabu, 25 Feb",
-          textDate: "2026-02-25",
-          pickup: "Najla Aulia Rahmad",
-          raise: ["Alvian Irhamsyah", "Mia Putri", "Siti Fatonah"],
-          lower: ["Muhammad Dannys", "Dewi Juniar", "Najla Aulia"],
+          date: "Selasa, 14 Apr",
+          textDate: "2026-04-14",
+          pickup: "Dewi Sekarsari",
+          raise: ["Rifki Fakhrudin", "Riani Novianti", "Okta Sugi"],
+          lower: ["Dewi Juniar", "Nazril Arriyan", "Siti Fatonah"],
           return: "M. Khaizuran Annadhif",
         },
         {
-          date: "Kamis, 26 Feb",
-          textDate: "2026-02-26",
-          pickup: "Nayshila Lutfia",
-          raise: ["Muhammad Wahyu", "Alisa Naya", "Freya A."],
-          lower: ["Junaedy Bernares", "Nadya Devi", "Tsania Nisa'i"],
+          date: "Rabu, 15 Apr",
+          textDate: "2026-04-15",
+          pickup: "Orchidt Valentina",
+          raise: ["Junaedy Bernares", "Dinda Faitul", "Dzikri Ramadhan"],
+          lower: ["Nadya Devi", "Muhammad Wahyu", "Tsania Nisa'i"],
           return: "Abimasyah An Nafi",
         },
         {
-          date: "Jumat, 27 Feb",
-          textDate: "2026-02-27",
-          pickup: "Riani Novianti",
-          raise: ["Faiz Azzam", "Dinda Faitul", "Zianka Gading"],
-          lower: ["Okta Sugi", "Riani Novianti", "Nayshila Lutfia"],
+          date: "Kamis, 16 Apr",
+          textDate: "2026-04-16",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Zianka Gading", "Laila Nabila", "Muhammad Dannys"],
+          lower: ["Najla Aulia", "Faiz Azzam", "Melanie Aiko"],
           return: "Nazril Arriyan Nauval",
+        },
+        {
+          date: "Jumat, 17 Apr",
+          textDate: "2026-04-17",
+          pickup: "Dewi Juniar",
+          raise: ["Nazril Arriyan", "Dewi Sekarsari", "M. Khaizuran"],
+          lower: ["Nayshila Lutfia", "Rifki Fakhrudin", "Orchidt Valentina"],
+          return: "Junaedy Bernares V.",
+        },
+
+        // MINGGU 8 (20-24 Apr)
+        {
+          date: "Senin, 20 Apr",
+          textDate: "2026-04-20",
+          pickup: "Mia Putri Maharani",
+          raise: ["Muhammad Wahyu", "Siti Fatonah", "Alvian Irhamsyah"],
+          lower: ["Freya Anindya", "Okta Sugi", "Dinda Faitul"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Selasa, 21 Apr",
+          textDate: "2026-04-21",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Abimasyah", "Melanie Aiko", "Junaedy Bernares"],
+          lower: ["Riani Novianti", "Zianka Gading", "Alisa Naya"],
+          return: "Dzikri Ramadhan M.",
+        },
+        {
+          date: "Rabu, 22 Apr",
+          textDate: "2026-04-22",
+          pickup: "Riani Novianti",
+          raise: ["Muhammad Dannys", "Nadya Devi", "Faiz Azzam"],
+          lower: ["Mia Putri", "M. Khaizuran", "Dewi Juniar"],
+          return: "Alvian Irhamsyah",
+        },
+        {
+          date: "Kamis, 23 Apr",
+          textDate: "2026-04-23",
+          pickup: "Siti Fatonah",
+          raise: ["Okta Sugi", "Najla Aulia", "Rifki Fakhrudin"],
+          lower: ["Laila Nabila", "Dzikri Ramadhan", "Orchidt Valentina"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Jumat, 24 Apr",
+          textDate: "2026-04-24",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["M. Khaizuran", "Alisa Naya", "Nazril Arriyan"],
+          lower: ["Dewi Sekarsari", "Abimasyah", "Tsania Nisa'i"],
+          return: "Okta Sugi Perwira",
+        },
+
+        // MINGGU 9 (27-30 Apr)
+        {
+          date: "Senin, 27 Apr",
+          textDate: "2026-04-27",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Dzikri Ramadhan", "Nayshila Lutfia", "Muhammad Wahyu"],
+          lower: ["Siti Fatonah", "Junaedy Bernares", "Freya Anindya"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Selasa, 28 Apr",
+          textDate: "2026-04-28",
+          pickup: "Nayshila Lutfia",
+          raise: ["Alvian Irhamsyah", "Dinda Faitul", "Zianka Gading"],
+          lower: ["Melanie Aiko", "Muhammad Dannys", "Nadya Devi"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Rabu, 29 Apr",
+          textDate: "2026-04-29",
+          pickup: "Nadya Devi Rusadi",
+          raise: ["Faiz Azzam", "Riani Novianti", "M. Khaizuran"],
+          lower: ["Najla Aulia", "Okta Sugi", "Mia Putri"],
+          return: "Zianka Gading Putra",
+        },
+        {
+          date: "Kamis, 30 Apr",
+          textDate: "2026-04-30",
+          pickup: "Freya Anindya Nabigha",
+          raise: ["Junaedy Bernares", "Dewi Sekarsari", "Rifki Fakhrudin"],
+          lower: ["Alisa Naya", "Nazril Arriyan", "Laila Nabila"],
+          return: "M. Khaizuran Annadhif",
+        },
+
+        // MINGGU 10 (1-8 Mei)
+        {
+          date: "Jumat, 01 Mei",
+          textDate: "2026-05-01",
+          pickup: "Melanie Aiko Viwi",
+          raise: ["Nazril Arriyan", "Orchidt Valentina", "Abimasyah"],
+          lower: ["Dewi Juniar", "Dzikri Ramadhan", "Nayshila Lutfia"],
+          return: "Abimasyah An Nafi",
+        },
+        {
+          date: "Senin, 04 Mei",
+          textDate: "2026-05-04",
+          pickup: "Najla Aulia Rahmad",
+          raise: ["Zianka Gading", "Tsania Nisa'i", "Muhammad Dannys"],
+          lower: ["Siti Fatonah", "Muhammad Wahyu", "Riani Novianti"],
+          return: "Junaedy Bernares V.",
+        },
+        {
+          date: "Selasa, 05 Mei",
+          textDate: "2026-05-05",
+          pickup: "Dewi Sekarsari",
+          raise: ["Muhammad Wahyu", "Mia Putri", "Faiz Azzam"],
+          lower: ["Dinda Faitul", "Alvian Irhamsyah", "Melanie Aiko"],
+          return: "Nazril Arriyan Nauval",
+        },
+        {
+          date: "Rabu, 06 Mei",
+          textDate: "2026-05-06",
+          pickup: "Orchidt Valentina",
+          raise: ["Okta Sugi", "Alisa Naya", "M. Khaizuran"],
+          lower: ["Freya Anindya", "Junaedy Bernares", "Dewi Sekarsari"],
+          return: "Muhammad Dannys Anwar",
+        },
+        {
+          date: "Kamis, 07 Mei",
+          textDate: "2026-05-07",
+          pickup: "Alisa Naya Elvani",
+          raise: ["Abimasyah", "Laila Nabila", "Dzikri Ramadhan"],
+          lower: ["Nadya Devi", "Rifki Fakhrudin", "Orchidt Valentina"],
+          return: "Muhammad Wahyu S.",
+        },
+        {
+          date: "Jumat, 08 Mei",
+          textDate: "2026-05-08",
+          pickup: "Dewi Juniar",
+          raise: ["Rifki Fakhrudin", "Najla Aulia", "Nazril Arriyan"],
+          lower: ["Mia Putri", "Zianka Gading", "Tsania Nisa'i"],
+          return: "Dzikri Ramadhan M.",
+        },
+
+        // MINGGU 11 (11-15 Mei)
+        {
+          date: "Senin, 11 Mei",
+          textDate: "2026-05-11",
+          pickup: "Mia Putri Maharani",
+          raise: ["M. Khaizuran", "Dewi Juniar", "Okta Sugi"],
+          lower: ["Alisa Naya", "Faiz Azzam", "Siti Fatonah"],
+          return: "Alvian Irhamsyah",
+        },
+        {
+          date: "Selasa, 12 Mei",
+          textDate: "2026-05-12",
+          pickup: "Tsania Nisa'i W.",
+          raise: ["Junaedy Bernares", "Nayshila Lutfia", "Muhammad Dannys"],
+          lower: ["Riani Novianti", "Abimasyah", "Najla Aulia"],
+          return: "Okta Sugi Perwira",
+        },
+        {
+          date: "Rabu, 13 Mei",
+          textDate: "2026-05-13",
+          pickup: "Riani Novianti",
+          raise: ["Dzikri Ramadhan", "Melanie Aiko", "Muhammad Wahyu"],
+          lower: ["Laila Nabila", "Nazril Arriyan", "Dinda Faitul"],
+          return: "Faiz Azzam Zakaria",
+        },
+        {
+          date: "Kamis, 14 Mei",
+          textDate: "2026-05-14",
+          pickup: "Siti Fatonah",
+          raise: ["Alvian Irhamsyah", "Nadya Devi", "Zianka Gading"],
+          lower: ["Dewi Sekarsari", "M. Khaizuran", "Freya Anindya"],
+          return: "Rifki Fakhrudin",
+        },
+        {
+          date: "Jumat, 15 Mei",
+          textDate: "2026-05-15",
+          pickup: "Dinda Faitul Fajri",
+          raise: ["Muhammad Dannys", "Orchidt Valentina", "Junaedy Bernares"],
+          lower: ["Melanie Aiko", "Okta Sugi", "Mia Putri"],
+          return: "Zianka Gading Putra",
+        },
+
+        // MINGGU 12 (18-19 Mei - Akhir)
+        {
+          date: "Senin, 18 Mei",
+          textDate: "2026-05-18",
+          pickup: "Laila Nabila Syafa",
+          raise: ["Faiz Azzam", "Siti Fatonah", "Rifki Fakhrudin"],
+          lower: ["Tsania Nisa'i", "Dzikri Ramadhan", "Dewi Juniar"],
+          return: "M. Khaizuran Annadhif",
+        },
+        {
+          date: "Selasa, 19 Mei",
+          textDate: "2026-05-19",
+          pickup: "Nayshila Lutfia",
+          raise: ["Nazril Arriyan", "Alisa Naya", "Abimasyah"],
+          lower: ["Nadya Devi", "Muhammad Wahyu", "Riani Novianti"],
+          return: "Abimasyah An Nafi",
         },
       ];
 
@@ -507,7 +681,7 @@
       function getWIBDate() {
         const date = new Date();
         return new Date(
-          date.toLocaleString("en-US", { timeZone: "Asia/Jakarta" })
+          date.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }),
         );
       }
 
@@ -565,7 +739,7 @@
               (n) =>
                 `<div class="flex items-center gap-2 text-xs text-gray-600 font-medium py-0.5 border-l-2 border-transparent hover:border-merah-indo pl-2 transition-all">
                 ${n}
-             </div>`
+             </div>`,
             )
             .join("");
 
@@ -574,7 +748,7 @@
               (n) =>
                 `<div class="flex items-center gap-2 text-xs text-gray-600 font-medium py-0.5 border-l-2 border-transparent hover:border-merah-indo pl-2 transition-all">
                 ${n}
-             </div>`
+             </div>`,
             )
             .join("");
 
@@ -721,7 +895,7 @@
         const keyword = e.target.value.toLowerCase();
         const filtered = scheduleData.filter((item) => {
           const str = `${item.date} ${item.pickup} ${item.raise.join(
-            " "
+            " ",
           )} ${item.lower.join(" ")} ${item.return}`.toLowerCase();
           return str.includes(keyword);
         });
